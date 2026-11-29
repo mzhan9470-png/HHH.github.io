@@ -44,6 +44,8 @@ node scripts/serve.mjs
 
 本地预览地址为 `http://127.0.0.1:4173/HHH.github.io/`。`dist/` 只包含前端发布文件，不包含测试、说明文件或本地凭证。
 
+Fork 仓库首次发布时，先在 Actions 页面启用工作流；启用后的 main 提交会触发自动测试与部署。也可在 Test and deploy calculator 页面手动 Run workflow。
+
 仓库 Settings → Pages → Build and deployment → Source 必须选为 **GitHub Actions**。提交到 main 后，工作流先测试、构建，再发布 dist；PR 只测试、构建。默认访问地址为 `https://mzhan9470-png.github.io/HHH.github.io/`，以成功部署的工作流输出为准。
 
 ## 回滚
