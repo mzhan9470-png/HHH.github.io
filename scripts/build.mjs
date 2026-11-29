@@ -1,0 +1,10 @@
+import {mkdir,copyFile,cp,rm} from 'node:fs/promises';
+import {resolve,dirname,basename} from 'node:path';
+import {ensurePdfWorker} from './pdf-worker.mjs';
+const root=resolve(import.meta.dirname,'..'),out=resolve(root,'dist');
+await ensurePdfWorker();
+if(dirname(out)!==root||basename(out)!=='dist')throw new Error('Invalid build directory');
+await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
+for(const file of ['index.html','styles.css','app.js','core.js','rates.js','storage.js','ocr.js','sw.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'])await copyFile(resolve(root,file),resolve(out,file));
+await cp(resolve(root,'vendor'),resolve(out,'vendor'),{recursive:true});
+console.log('Static site built in dist/');
