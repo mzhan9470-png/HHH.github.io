@@ -1,0 +1,32 @@
+[Unit]
+Description=Stock calculator independent web service
+After=network.target
+
+[Service]
+Type=simple
+User=stock-calculator
+Group=stock-calculator
+WorkingDirectory=/opt/stock-calculator/current
+ExecStart=/usr/local/bin/node --max-old-space-size=64 /opt/stock-calculator/current/server/index.mjs
+Environment=STOCK_HOST=127.0.0.1
+Environment=STOCK_PORT=8796
+Environment=STOCK_PUBLIC_DIR=/opt/stock-calculator/current/public
+Environment=STOCK_DATA_DIR=/var/lib/stock-calculator
+StateDirectory=stock-calculator
+StateDirectoryMode=0750
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/stock-calculator
+InaccessiblePaths=/opt/yiyu-library
+RestrictSUIDSGID=true
+UMask=0027
+MemoryMax=192M
+CPUQuota=25%
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target
