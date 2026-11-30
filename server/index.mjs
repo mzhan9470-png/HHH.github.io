@@ -1,5 +1,5 @@
 import http from 'node:http';
-import {createReadStream} from 'node:fs';
+import {createReadStream,realpathSync} from 'node:fs';
 import {realpath,stat} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -35,7 +35,8 @@ export function createApp({publicDir,version='2.0.0'}={}) {
   return server;
 }
 
-if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
+function isEntryPoint(){try{return process.argv[1]&&import.meta.url===pathToFileURL(realpathSync(process.argv[1])).href;}catch{return false;}}
+if(isEntryPoint()){
   const host=process.env.STOCK_HOST||'127.0.0.1',port=Number(process.env.STOCK_PORT||8796);
   if(host!=='127.0.0.1'||!Number.isInteger(port)||port<1024||port>65535)throw new Error('Stock server must use a valid unprivileged loopback port');
   const server=createApp({publicDir:process.env.STOCK_PUBLIC_DIR,version:process.env.STOCK_VERSION||'2.0.0'});
