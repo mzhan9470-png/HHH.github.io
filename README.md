@@ -48,6 +48,12 @@ Fork 仓库首次发布时，先在 Actions 页面启用工作流；启用后的
 
 仓库 Settings → Pages → Build and deployment → Source 必须选为 **GitHub Actions**。提交到 main 后，工作流先测试、构建，再发布 dist；PR 只测试、构建。默认访问地址为 `https://mzhan9470-png.github.io/HHH.github.io/`，以成功部署的工作流输出为准。
 
+## 独立服务器部署
+
+`server/index.mjs` 提供独立 Node.js 服务，仅监听 `127.0.0.1:8796`，前端文件由 `STOCK_PUBLIC_DIR` 指定。`/api/health` 报告服务状态；本次不开放账户、记录写入或同步接口，历史记录继续保存在浏览器。后续同步功能可在该服务中独立增加。
+
+阿里云部署示例位于 `deploy/`：使用独立账户、`/opt/stock-calculator` 程序目录和 `/var/lib/stock-calculator` 数据目录，Nginx 仅新增 `/stocks/` 路由。服务模板限制内存、CPU 和文件写入范围，并阻止访问现有 `/opt/yiyu-library`。此模板中的 Node 路径和目录须与实际服务器核对，禁止直接覆盖现有图书服务配置。
+
 ## 回滚
 
 原版备份分支：`backup/original-2026-11-29`（原提交 `6367ae4023d2ceea5298351774d6543ca2e83da0`）。需要回滚时用新提交恢复对应版本再部署，避免覆盖提交历史。数据位于访问者的浏览器，回滚代码不会自动删除记录。
