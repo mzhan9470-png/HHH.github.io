@@ -1,4 +1,33 @@
-# 股票收益智能计算器
+# 股票收益智能计算器 | Stock Profit Calculator
+
+面向个人交易复核的轻量化金融计算工具。无需注册，即可在浏览器中计算股票净收益、管理分批交易、识别交易凭证，并对历史记录进行统计与备份。
+
+[在线使用](https://mzhan9470-png.github.io/HHH.github.io/) · [源代码](https://github.com/mzhan9470-png/HHH.github.io)
+
+## 核心功能
+
+| 模块 | 功能 |
+| --- | --- |
+| 收益计算 | 买卖费用、净收益、收益率、最低保本卖价、小数股数 |
+| 分批交易 | FIFO 成本分摊、成交明细、已实现收益 |
+| 凭证识别 | 浏览器内 PDF / 图片 OCR，人工核对后录入 |
+| 汇率转换 | 美元与人民币折算，自动汇率和手动汇率 |
+| 数据管理 | 本地历史、搜索筛选、JSON / CSV 导入导出与备份 |
+| 离线使用 | PWA 基础缓存与设备安装 |
+
+## 技术架构
+
+- HTML5 / CSS3 / JavaScript：响应式前端与交互。
+- BigInt：固定精度金额计算。
+- Tesseract.js / PDF.js：图片和 PDF 凭证处理。
+- LocalStorage / Service Worker：本地记录与基础离线缓存。
+- Node.js / GitHub Actions / GitHub Pages：测试、构建、部署；另有独立服务器部署示例。
+
+## 项目定位与边界
+
+本项目用于交易计算与复核，不提供证券交易、行情预测或投资建议。记录默认保存在当前浏览器，不提供云同步。
+
+## 原始项目与维护说明
 
 纯静态应用，无服务器、无登录要求。原项目复制自 [pitt39633-create/HHH.github.io](https://github.com/pitt39633-create/HHH.github.io)，保留原 Git 提交历史；当前维护仓库为 [mzhan9470-png/HHH.github.io](https://github.com/mzhan9470-png/HHH.github.io)。
 
